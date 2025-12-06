@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nombre Apellido · Traductor literario</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#111111;
+      --ink:#f7f7f7;
+      --accent:#c62828; /* rojo */
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#070707 0%, #0f0f0f 100%);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,11,11,0.7), rgba(11,11,11,0.6));border-bottom:1px solid rgba(255,255,255,0.03);z-index:60}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:18px;box-shadow:0 6px 18px rgba(198,40,40,0.15)
+    }
+    .brand h1{margin:0;font-size:16px;letter-spacing:0.2px}
+    nav ul{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+    nav a:hover{background:var(--glass);color:var(--ink)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--ink)}
+    .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px}
+
+    /* HERO */
+    .hero{padding:56px 0;display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+    .badge{display:inline-block;background:rgba(198,40,40,0.12);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:18px}
+    .hero h2{font-size:34px;margin:0 0 14px;line-height:1.04}
+    .hero p{color:var(--muted);margin:0 0 22px}
+    .hero .cta-row{display:flex;gap:12px}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .meta{font-size:13px;color:var(--muted);margin-top:12px}
+
+    /* SECCIONES */
+    section{padding:44px 0}
+    h3{font-size:20px;margin:0 0 12px}
+    .lead{color:var(--muted);margin-bottom:18px}
+
+    /* services */
+    .grid-services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h4{margin:0 0 8px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    /* metodología */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:18px;border-radius:12px;text-align:center}
+    .step .num{width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;background:rgba(198,40,40,0.12);color:var(--accent);font-weight:700;margin-bottom:12px}
+
+    /* clients */
+    .clients{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .logo-placeholder{width:120px;height:54px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;border:1px dashed rgba(255,255,255,0.03)}
+
+    /* FAQ */
+    details{background:var(--panel);padding:12px 16px;margin-bottom:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .contact-methods{display:flex;flex-direction:column;gap:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .mini-card{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    form .row{display:flex;gap:10px}
+    form input, form textarea, form select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--ink)}
+    form button{margin-top:10px}
+
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .grid-services{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:700px){
+      nav ul{display:none}
+      .menu-toggle{display:inline-block}
+      .grid-services{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .logo{width:40px;height:40px;font-size:16px}
+    }
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:120}
+    .modal{background:var(--panel);padding:18px;border-radius:12px;width:min(920px,96%);max-height:92vh;overflow:auto;border:1px solid rgba(255,255,255,0.04)}
+    .modal .close{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">LT</div>
+        <div>
+          <h1>Nombre Apellido <small style="display:block;color:var(--muted);font-weight:600">Traductor literario · Colombia (placeholder)</small></h1>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#metodologia">Metodología</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="open-form">Agendar consulta</button>
+        <a class="btn secondary" href="#servicios">Ver servicios</a>
+        <button class="menu-toggle" id="menuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">Traducción · Online y presencial</span>
+        <h2>Traducción literaria, interpretación y creación textual para editoriales y proyectos culturales</h2>
+        <p class="lead">Trabajo con editoriales y autores para preservar la voz original del texto, ofreciendo traducciones con sensibilidad literaria y servicios complementarios de interpretación y adaptación creativa.</p>
+        <div class="cta-row">
+          <button class="btn" id="open-form-2">Agendar consulta</button>
+          <a class="btn secondary" href="#servicios">Ver servicios</a>
+        </div>
+        <p class="meta">Disponible en Colombia · Modalidad: remoto / presencial para proyectos editoriales.</p>
+      </div>
+
+      <aside class="hero-card">
+        <h4>Servicios destacados</h4>
+        <p class="small">Traducción literaria · Interpretación en eventos · Escritura creativa</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">Literaria</span>
+          <span class="chip">Edición</span>
+          <span class="chip">Localización</span>
+          <span class="chip">Adaptación</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="servicios">
+      <h3>Servicios</h3>
+      <p class="lead">Ofrezco servicios profesionales pensados para editoriales, autores y proyectos culturales.</p>
+      <div class="grid-services">
+        <div class="card">
+          <h4>Traducción literaria</h4>
+          <p>Traducción cuidada de novelas, cuentos, poesía y ensayo con atención a ritmo, estilo y voz del autor original.</p>
+          <div class="chips">
+            <span class="chip">Revisión</span>
+            <span class="chip">Localización</span>
+            <span class="chip">Adaptación</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Intérprete</h4>
+          <p>Interpretación en presentaciones, lanzamientos y encuentros literarios —presencial y remoto— con énfasis en matices culturales.</p>
+          <div class="chips">
+            <span class="chip">Conferencias</span>
+            <span class="chip">Eventos culturales</span>
+            <span class="chip">Remoto</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Escritor / Adaptador</h4>
+          <p>Creación y adaptación de contenido creativo, notas editoriales, prólogos y material promocional literario.</p>
+          <div class="chips">
+            <span class="chip">Prosa</span>
+            <span class="chip">Edición creativa</span>
+            <span class="chip">Sinopsis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <h3>Metodología — Cómo trabajo</h3>
+      <p class="lead">Proceso claro y orientado a resultados, adaptado a las necesidades editoriales.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h4>Recepción y diagnóstico</h4>
+          <p class="small">Leemos el texto y definimos objetivos: tono, público y plazo.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h4>Propuesta y muestra</h4>
+          <p class="small">Envío de muestra y propuesta económica/cronograma para validación.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h4>Trabajo principal</h4>
+          <p class="small">Traducción/interpretación/adaptación con revisiones internas.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h4>Revisión y entrega</h4>
+          <p class="small">Entrega final con comentarios, revisión del cliente y ajustes si aplica.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="clientes">
+      <h3>Clientes / Experiencia</h3>
+      <p class="lead">Trabajo con editoriales, autores independientes y proyectos culturales. A continuación, placeholders para mostrar presencia.</p>
+      <div class="clients" style="margin-top:12px">
+        <div class="logo-placeholder">Logo</div>
+        <div class="logo-placeholder">Logo</div>
+        <div class="logo-placeholder">Logo</div>
+        <div class="logo-placeholder">Logo</div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h3>Preguntas frecuentes</h3>
+      <p class="lead">Respuestas rápidas a dudas habituales.</p>
+      <details>
+        <summary>¿Cómo calculas el precio de una traducción literaria?</summary>
+        <p class="small">El presupuesto depende del tipo de texto, complejidad y plazo. Suelo cotizar por palabra o por proyecto tras revisar una muestra.</p>
+      </details>
+      <details>
+        <summary>¿Ofreces revisiones tras la entrega?</summary>
+        <p class="small">Sí: incluyo una ronda de ajustes menores. Revisiones adicionales se pactan por separado.</p>
+      </details>
+      <details>
+        <summary>¿Trabajas con plazos ajustados?</summary>
+        <p class="small">Depende del alcance. Para plazos muy ajustados puedo coordinar entregas parciales y priorizar segmentos.</p>
+      </details>
+      <details>
+        <summary>¿Cobras derechos de autor o regalías por traducciones publicadas?</summary>
+        <p class="small">Normalmente trabajo con tarifas por encargo, pero puedo negociar acuerdos de participación editorial en casos concretos.</p>
+      </details>
+    </section>
+
+    <section id="contacto">
+      <h3>Contacto</h3>
+      <p class="lead">Elige la forma que prefieras para hablar del proyecto: completa el formulario, escríbeme por WhatsApp o envía un email.</p>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-methods">
+            <div class="mini-card">
+              <strong>Email</strong>
+              <p class="small">Ejemplo: <a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a></p>
+            </div>
+            <div class="mini-card">
+              <strong>WhatsApp</strong>
+              <p class="small">Ejemplo: <a href="https://wa.me/573000000000">+57 300 000 0000</a></p>
+            </div>
+            <div class="mini-card">
+              <strong>Formulario embebido</strong>
+              <p class="small">Rellena los detalles de tu proyecto en el formulario abajo (Google Forms).</p>
+            </div>
+
+            <div class="mini-card">
+              <strong>Formulario rápido (demo)</strong>
+              <form onsubmit="event.preventDefault();alert('Este formulario es de ejemplo y no envía datos. Usa el formulario embebido o contacta por email/WhatsApp.');">
+                <input type="text" placeholder="Nombre" required />
+                <input type="email" placeholder="Email" required style="margin-top:8px" />
+                <select style="margin-top:8px">
+                  <option>Selecione servicio</option>
+                  <option>Traducción literaria</option>
+                  <option>Interpretación</option>
+                  <option>Escritura / Adaptación</option>
+                </select>
+                <textarea placeholder="Mensaje" rows="4" style="margin-top:8px"></textarea>
+                <button class="btn" type="submit">Enviar (demo)</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <div>
+          <!-- Empieza iframe proporcionado por el usuario -->
+          <div style="background:var(--panel);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdsC786VYJj542WwZEVOvaji5t3DLTLenhX_JGyOcvDQMyBFA/viewform?embedded=true" width="640" height="1124" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+          </div>
+          <!-- Fin iframe -->
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>
+          <strong>Nombre Apellido</strong>
+          <div class="small">Traductor literario · Colombia</div>
+        </div>
+        <div class="small">© <span id="year"></span> · Todos los derechos reservados</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal con el mismo formulario embebido para CTA -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Agendar consulta</strong>
+        <button class="close" id="closeModal">✕</button>
+      </div>
+      <div style="min-height:400px">
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdsC786VYJj542WwZEVOvaji5t3DLTLenhX_JGyOcvDQMyBFA/viewform?embedded=true" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault(); const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}
+      })
+    })
+
+    // Menu toggle (mobile)
+    const menuBtn=document.getElementById('menuBtn');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      const nav=document.querySelector('nav ul');
+      if(nav.style.display==='flex') nav.style.display='none'; else nav.style.display='flex';
+    })
+
+    // Modal open/close
+    const modal=document.getElementById('modal');
+    const openBtns=[document.getElementById('open-form'),document.getElementById('open-form-2')];
+    openBtns.forEach(b=>{if(b) b.addEventListener('click', ()=>{modal.style.display='flex';document.body.style.overflow='hidden'})});
+    document.getElementById('closeModal').addEventListener('click', ()=>{modal.style.display='none';document.body.style.overflow='auto'});
+    modal.addEventListener('click', (e)=>{ if(e.target===modal){modal.style.display='none';document.body.style.overflow='auto'} })
+  </script>
+</body>
+</html>
